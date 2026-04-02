@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayobami Aina — Editorial Lead & Digital Content Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e; --paper: #f7f4ef; --warm: #f0ebe2;
+    --gold: #b8963e; --gold-light: #d4af6a; --muted: #7a7268;
+    --border: #d8d0c4; --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7; font-weight: 300; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 3rem; background: rgba(247,244,239,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 8rem 3rem 4rem; gap: 4rem; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.2rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-name { font-family: var(--serif); font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-bio { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 480px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2rem; background: var(--ink); color: var(--paper); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-ghost { display: inline-block; padding: 0.85rem 2rem; border: 1px solid var(--border); color: var(--ink); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .hero-stats { display: flex; flex-direction: column; gap: 2rem; padding-left: 3rem; border-left: 1px solid var(--border); opacity: 0; animation: fadeUp 0.8s ease forwards 1s; }
+  .stat-number { font-family: var(--serif); font-size: 3rem; font-weight: 300; line-height: 1; display: block; }
+  .stat-number span { color: var(--gold); font-style: italic; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.3rem; display: block; }
+
+  section { padding: 6rem 3rem; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num { font-family: var(--serif); font-size: 0.85rem; color: var(--gold); font-style: italic; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; }
+  .section-rule { flex: 1; height: 1px; background: var(--border); }
+
+  .about { background: var(--warm); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-body { font-size: 1.05rem; color: var(--muted); line-height: 1.9; }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-body strong { color: var(--ink); font-weight: 500; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
+  .highlight-card { padding: 1.2rem 1.5rem; background: var(--paper); border: 1px solid var(--border); border-left: 3px solid var(--gold); }
+  .highlight-card h4 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .highlight-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  .cases { background: var(--paper); }
+  .case-study { padding: 4rem 0; border-top: 1px solid var(--border); }
+  .case-study:last-child { border-bottom: 1px solid var(--border); }
+  .case-top { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; margin-bottom: 2.5rem; }
+  .case-tag { display: inline-block; font-size: 0.67rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-light); padding: 0.28rem 0.72rem; margin-bottom: 0.8rem; }
+  .case-channel { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; line-height: 1.2; margin-bottom: 0.3rem; }
+  .case-period { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .case-metrics { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.8rem; }
+  .metric { display: flex; align-items: baseline; gap: 0.5rem; }
+  .metric-value { font-family: var(--serif); font-size: 2rem; font-weight: 300; line-height: 1; }
+  .metric-value.gold { color: var(--gold); }
+  .metric-desc { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .case-title { font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 300; font-style: italic; line-height: 1.3; margin-bottom: 1.4rem; }
+  .case-block { margin-bottom: 1.4rem; }
+  .case-block h5 { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
+  .case-block p { font-size: 0.93rem; color: var(--muted); line-height: 1.8; }
+  .case-block ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .case-block ul li { font-size: 0.91rem; color: var(--muted); line-height: 1.7; padding-left: 1.2rem; position: relative; }
+  .case-block ul li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  .samples-section { margin-top: 0.5rem; }
+  .samples-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); padding-top: 1.5rem; border-top: 1px solid var(--border); display: block; margin-bottom: 1rem; }
+  .samples-label + .samples-label { border-top: none; padding-top: 1.5rem; margin-top: 0.5rem; }
+
+  .filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .tab-btn { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.18s; font-family: var(--sans); }
+  .tab-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }
+  .cards-grid.mb { margin-bottom: 1rem; }
+  .work-card { display: flex; flex-direction: column; background: var(--warm); border: 1px solid var(--border); text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.18s; overflow: hidden; }
+  .work-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .work-card.hidden { display: none; }
+  .card-platform { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.85rem; background: var(--paper); border-bottom: 1px solid var(--border); }
+  .platform-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot-ig { background: #C13584; } .dot-fb { background: #1877F2; } .dot-web { background: var(--gold); }
+  .platform-name { font-size: 0.67rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .card-body { padding: 0.9rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+  .card-type { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .card-title { font-family: var(--serif); font-size: 1rem; font-weight: 400; line-height: 1.3; color: var(--ink); }
+  .card-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.6; flex: 1; }
+  .card-cta { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 0.5rem; }
+  .card-cta::after { content: ' →'; }
+
+  .skills { background: var(--ink); color: var(--paper); }
+  .skills .section-title { color: var(--paper); }
+  .skills .section-num { color: var(--gold-light); }
+  .skills .section-rule { background: rgba(255,255,255,0.15); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .skill-group h4 { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); font-weight: 500; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .skill-group ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .skill-group ul li { font-size: 0.88rem; color: rgba(247,244,239,0.65); font-weight: 300; padding-left: 1rem; position: relative; }
+  .skill-group ul li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  .contact { background: var(--warm); text-align: center; }
+  .contact-intro { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; font-style: italic; color: var(--muted); max-width: 600px; margin: 0 auto 3rem; line-height: 1.4; }
+  .contact-intro strong { color: var(--ink); font-style: normal; font-weight: 400; }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .contact-item { font-size: 0.88rem; color: var(--muted); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+  .contact-item:hover { color: var(--ink); }
+  .contact-item::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .contact-note { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+
+  footer { background: var(--ink); padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.75rem; color: rgba(247,244,239,0.3); letter-spacing: 0.06em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-stats { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2rem; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .case-top { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .skills-grid, .cards-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-logo">Ayobami Aina</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <p class="hero-eyebrow">Editorial Lead · Digital Content Strategist · Community Builder</p>
+    <h1 class="hero-name">Ayobami<br><em>Aina</em></h1>
+    <p class="hero-bio">8+ years shaping the digital voice of Africa's most-watched entertainment brands. I build communities, lead editorial teams across continents, and create content that moves audiences — from the BBNaija house to AMVCA's red carpet.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><span class="stat-number"><span>82</span>%</span><span class="stat-label">Follower growth — Africa Magic</span></div>
+    <div><span class="stat-number"><span>85</span>K+</span><span class="stat-label">Facebook followers built from zero — Akwaaba Magic</span></div>
+    <div><span class="stat-number"><span>76</span>%</span><span class="stat-label">Reach &amp; engagement increase — Abol TV</span></div>
+    <div><span class="stat-number"><span>9</span></span><span class="stat-label">DStv channels managed across 6 countries</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>I'm an Editorial Lead and Digital Content Strategist at <strong>Don't Look Down Agency</strong> — the digital agency for MultiChoice — where I oversee content and community management for <strong>9 DStv channels</strong> across Africa.</p>
+      <p>My work sits at the intersection of editorial strategy, community building, and entertainment storytelling. I manage <strong>8 remote teams</strong> spanning Nigeria, Ghana, Ethiopia, Angola, Mozambique, Zambia and Uganda — coordinating writers, video producers, designers, and community managers across time zones using Slack, Microsoft Teams, and Google Workspace.</p>
+      <p>I led the editorial team for <strong>AMVCA 11</strong> and am currently leading digital content for <strong>AMVCA 12</strong>. I served as Editorial Lead for <strong>Big Brother Naija Season 10</strong>, directed exclusive cast shoots for the <strong>Wura</strong> new season launch, and spearheaded the digital content shoot for <strong>Real Housewives of Lagos Season 3</strong>.</p>
+      <p>I'm currently open to <strong>global remote opportunities</strong> in editorial leadership, content management, and community strategy.</p>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card"><h4>Editorial Strategy</h4><p>Monthly and weekly content calendars guiding writers across regions, aligned to broadcast schedules and campaign windows.</p></div>
+      <div class="highlight-card"><h4>Remote Team Leadership</h4><p>Managing 8 cross-regional teams across 6 countries using Slack, Microsoft Teams, Trello, and Google Workspace.</p></div>
+      <div class="highlight-card"><h4>On-Set Content Direction</h4><p>Directed digital shoots for RHOL S3 and Wura. Led on-set coverage for BBNaija S10 and AMVCA 11 &amp; 12.</p></div>
+      <div class="highlight-card"><h4>KPI Reporting</h4><p>Monthly performance reports for all 9 channels covering reach, engagement, follower growth, and content ROI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases" id="work">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Case Studies &amp; Work Samples</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- CASE 1: AKWAABA MAGIC -->
+  <div class="case-study reveal">
+    <div class="case-top">
+      <div>
+        <span class="case-tag">Community Building</span>
+        <h3 class="case-channel">Akwaaba Magic</h3>
+        <p class="case-period">2021 — 2025</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value gold">0</span><span class="metric-desc">Starting point</span></div>
+          <div class="metric"><span class="metric-value">85K+</span><span class="metric-desc">Facebook followers</span></div>
+          <div class="metric"><span class="metric-value">27K</span><span class="metric-desc">Instagram followers</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="case-title">Building a pan-African entertainment community entirely from scratch</h4>
+        <div class="case-block"><h5>The Challenge</h5><p>Akwaaba Magic — DStv's channel for Ghanaian and West African content — had no digital presence. No followers, no history, no community. I built everything from zero: strategy, voice, community, and the full content operation.</p></div>
+        <div class="case-block"><h5>What I Did</h5>
+          <ul>
+            <li>Defined Akwaaba Magic's digital brand voice — warm, celebratory, rooted in West African culture</li>
+            <li>Built and managed a daily content calendar across Instagram, Facebook, and X</li>
+            <li>Introduced weekly engagement posts — polls, throwbacks, debates — to drive two-way audience interaction</li>
+            <li>Adapted platform-native trends to the channel's voice and West African audience</li>
+            <li>Created campaign content for show premieres and events to convert TV viewers into online community members</li>
+          </ul>
+        </div>
+        <div class="case-block"><h5>The Result</h5><p>Grew Akwaaba Magic from zero to 85,000+ Facebook followers and 27,000 Instagram followers entirely organically — making it one of DStv's most engaged West African digital communities.</p></div>
+      </div>
+    </div>
+    <div class="samples-section">
+      <span class="samples-label">Work Samples — Akwaaba Magic</span>
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterCards('akwaaba', 'all', this)">All</button>
+        <button class="tab-btn" onclick="filterCards('akwaaba', 'community', this)">Community</button>
+        <button class="tab-btn" onclick="filterCards('akwaaba', 'shoot', this)">Exclusive Shoot</button>
+        <button class="tab-btn" onclick="filterCards('akwaaba', 'topical', this)">Topical</button>
+      </div>
+      <div class="cards-grid" id="akwaaba">
+        <a class="work-card" data-cat="community" href="https://www.instagram.com/p/DSIgHnujDMP/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Community Post</span><span class="card-title">Akwaaba Magic — Engagement Post</span><span class="card-desc">Audience-first community content created for Akwaaba Magic's growing West African following.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="community" href="https://www.instagram.com/p/DQ4bwF6jK4N/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Campaign Content</span><span class="card-title">Akwaaba Magic — Show Campaign</span><span class="card-desc">Show-driven social content designed to grow reach and drive tune-in for DStv's Ghanaian channel.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="community" href="https://www.instagram.com/akwaabamagic/p/DPbeQbgDOhd/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Community Content</span><span class="card-title">Akwaaba Magic — Audience Content</span><span class="card-desc">Community-first content crafted to deepen audience connection and grow the following organically.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="community" href="https://www.instagram.com/akwaabamagic/p/DSXvpgqjaH_/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Year Wrap-up · Engagement</span><span class="card-title">Akwaaba Magic — Year in Review</span><span class="card-desc">Year-end wrap-up engagement content celebrating the community and driving audience interaction to close out the year.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="topical" href="https://www.instagram.com/reel/DRJ6bThFRM-/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">Topical Content · AFCON</span><span class="card-title">AFCON Conversation Driver</span><span class="card-desc">Tying Akwaaba Magic's content to the AFCON moment — a topical conversation driver connecting entertainment to live cultural events to maximise relevance and reach.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" data-cat="shoot" href="https://www.instagram.com/reel/DQZfTkNjKG4/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">Exclusive Cast Shoot · M'asaase</span><span class="card-title">M'asaase — New Show Cast Shoot</span><span class="card-desc">Exclusive shoot with the cast of M'asaase — a new Akwaaba Magic show — produced to drive awareness and anticipation ahead of the premiere.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" data-cat="topical" href="https://www.instagram.com/p/DQMincPDF9J/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Cross-promotional Content</span><span class="card-title">M'asaase — Cross-show Promotion</span><span class="card-desc">Highlighting actors who appear across multiple Akwaaba Magic shows to create awareness for M'asaase — using existing audience affinity to drive tune-in for the new series.</span><span class="card-cta">View Post</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2: AFRICA MAGIC EDITORIAL LEAD -->
+  <div class="case-study reveal">
+    <div class="case-top">
+      <div>
+        <span class="case-tag">Editorial Leadership</span>
+        <h3 class="case-channel">Africa Magic — Editorial Lead</h3>
+        <p class="case-period">Jan 2025 — Present</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value gold">82%</span><span class="metric-desc">Follower growth</span></div>
+          <div class="metric"><span class="metric-value">76%</span><span class="metric-desc">Abol TV reach &amp; engagement</span></div>
+          <div class="metric"><span class="metric-value">8</span><span class="metric-desc">Regional teams led</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="case-title">Transforming multi-channel growth through editorial strategy, trends, exclusive shoots, and AI-led content innovation</h4>
+        <div class="case-block"><h5>The Strategy Shift</h5><p>On becoming Editorial Lead, I restructured the content approach across all 9 channels — introducing a weekly engagement framework, platform-native trend strategies, AI-assisted content creation, and exclusive on-set shoots with show casts to create content no competitor could replicate.</p></div>
+        <div class="case-block"><h5>Key Initiatives</h5>
+          <ul>
+            <li>Directed an exclusive cast shoot with the Wura cast to drive awareness and excitement for the new season launch</li>
+            <li>Introduced trend-led content: following viral moments (Guinness World Record, Halloween) and localising them for African entertainment audiences</li>
+            <li>Pioneered AI-assisted content creation across all channels — including the BBNaija S10 AI podcast trend reel</li>
+            <li>Created engagement-first content for new shows including Heartbeat — Africa Magic's Nigerian take on Love Island</li>
+            <li>Built and distributed monthly and weekly editorial calendars across all 8 regional teams</li>
+          </ul>
+        </div>
+        <div class="case-block"><h5>The Result</h5><p>Africa Magic's following grew 82% and Abol TV's reach and engagement increased 76% — demonstrating the impact of a coordinated, strategy-led editorial operation.</p></div>
+      </div>
+    </div>
+    <div class="samples-section">
+      <span class="samples-label">Work Samples — Africa Magic Editorial Lead</span>
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterCards('africa', 'all', this)">All</button>
+        <button class="tab-btn" onclick="filterCards('africa', 'wura', this)">Wura Shoot</button>
+        <button class="tab-btn" onclick="filterCards('africa', 'trend', this)">Trends</button>
+        <button class="tab-btn" onclick="filterCards('africa', 'engagement', this)">Engagement</button>
+        <button class="tab-btn" onclick="filterCards('africa', 'ai', this)">AI Content</button>
+      </div>
+      <div class="cards-grid" id="africa">
+
+        <!-- WURA EXCLUSIVE SHOOT — first -->
+        <a class="work-card" data-cat="wura" href="https://www.instagram.com/africamagic/p/DUsaNF9jRnu/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Exclusive Cast Shoot · Wura</span><span class="card-title">Wura New Season — Exclusive Cast Shoot</span><span class="card-desc">Exclusive shoot with the Wura cast directed by Ayobami to drive anticipation and tune-in for the new season launch.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="wura" href="https://www.instagram.com/africamagic/p/DTiH8MfiOSr/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Exclusive Cast Shoot · Wura</span><span class="card-title">Wura Season Launch — Cast Shoot Pt. 2</span><span class="card-desc">Second piece from the exclusive Wura new season cast shoot — building momentum for the launch across social platforms.</span><span class="card-cta">View Post</span></div>
+        </a>
+
+        <!-- ENGAGEMENT -->
+        <a class="work-card" data-cat="engagement" href="https://www.instagram.com/p/DSAgNRBCEHs/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">High-Reach Engagement</span><span class="card-title">Africa Magic — Top Engagement Post</span><span class="card-desc">One of the best-performing engagement pieces from the weekly engagement framework — part of the strategy driving the 82% growth.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="engagement" href="https://www.instagram.com/p/DPTmJXKiOCU/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">High-Reach Engagement</span><span class="card-title">Africa Magic — High-Reach Post</span><span class="card-desc">High-reach engagement content demonstrating the impact of the structured weekly engagement strategy introduced as Editorial Lead.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="engagement" href="https://www.instagram.com/africamagic/p/DWWakMICFh7/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">New Show Engagement · Heartbeat</span><span class="card-title">Heartbeat — Engagement Post</span><span class="card-desc">Engagement content for Heartbeat — Africa Magic's Nigerian take on Love Island — driving audience awareness and connection for the show's launch.</span><span class="card-cta">View Post</span></div>
+        </a>
+
+        <!-- TRENDS (inc A-holic) -->
+        <a class="work-card" data-cat="trend" href="https://www.instagram.com/reel/DPjjJeOCFo2/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">Trend Reel</span><span class="card-title">A-holic Trend — Africa Magic</span><span class="card-desc">Platform-native trend reel adapted for Africa Magic's voice and audience — part of the regional trend strategy introduced as Editorial Lead.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" data-cat="trend" href="https://www.instagram.com/p/DRVGRu9DX-U/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Trend Content</span><span class="card-title">Guinness World Record Trend</span><span class="card-desc">Following and localising the Guinness World Record viral trend for Africa Magic's audience — part of the platform-native trend strategy.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="trend" href="https://www.instagram.com/p/DQbbjETDZI3/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">Trend Content</span><span class="card-title">Halloween Trend — Africa Magic</span><span class="card-desc">Adapting the Halloween trend for Africa Magic's entertainment audience — driving seasonal engagement through localised trend content.</span><span class="card-cta">View Post</span></div>
+        </a>
+
+        <!-- AI CONTENT -->
+        <a class="work-card" data-cat="ai" href="https://www.instagram.com/reel/DLaSh_8IQAn/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">AI Content · BBNaija S10</span><span class="card-title">BBNaija S10 — AI Podcast Trend Reel</span><span class="card-desc">AI-assisted podcast trend reel for BBNaija S10 — merging the viral podcast trend format with Big Brother storytelling.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" data-cat="ai" href="https://www.instagram.com/p/DMNoalmI5xb/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">AI-Assisted Content</span><span class="card-title">Africa Magic — AI Creative</span><span class="card-desc">Pioneering AI-assisted content creation for Africa Magic — part of the innovation strategy rolled out across all 9 channels.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="ai" href="https://www.instagram.com/p/DPjSua0DNIE/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">AI-Assisted Content</span><span class="card-title">AI Content Innovation</span><span class="card-desc">Using AI tools to push creative boundaries and elevate visual storytelling across the Africa Magic digital channels.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" data-cat="ai" href="https://www.instagram.com/p/DPW2CD1jcol/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">AI-Assisted Content</span><span class="card-title">Africa Magic — AI Visual Content</span><span class="card-desc">AI-generated visual content exploring new creative formats for Africa Magic's growing social audience.</span><span class="card-cta">View Post</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3: AMVCA 11 & 12 -->
+  <div class="case-study reveal">
+    <div class="case-top">
+      <div>
+        <span class="case-tag">Awards Campaign Direction</span>
+        <h3 class="case-channel">AMVCA 11 &amp; 12</h3>
+        <p class="case-period">2024 — Present</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value gold">#1</span><span class="metric-desc">Africa's biggest awards ceremony</span></div>
+          <div class="metric"><span class="metric-value">11</span><span class="metric-desc">Led · 12 Currently leading</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="case-title">Leading editorial coverage of Africa's most glamorous night — across two consecutive editions</h4>
+        <div class="case-block"><h5>The Campaign</h5><p>The Africa Magic Viewers' Choice Awards is the continent's most prestigious entertainment awards ceremony — a cultural moment commanding enormous attention across Africa and the diaspora. I led the editorial team for AMVCA 11 and am currently leading all digital content for AMVCA 12, covering the full campaign lifecycle from submissions drive through to live coverage and post-show content.</p></div>
+        <div class="case-block"><h5>What I Did</h5>
+          <ul>
+            <li>AMVCA 11: Led pre-show campaign, directed on-the-ground red carpet and backstage content team on the night, and produced post-show wrap-up content</li>
+            <li>AMVCA 12: Currently leading the submissions phase campaign — creating content driving nominations awareness and audience participation</li>
+            <li>Coordinated with production and marketing stakeholders for exclusive access and brand alignment throughout both editions</li>
+            <li>Managed regional teams to ensure consistent AMVCA coverage across all 9 DStv channel platforms</li>
+          </ul>
+        </div>
+        <div class="case-block"><h5>The Craft</h5><p>AMVCA isn't just an awards show — it's a cultural celebration. My editorial approach across both editions: treat every piece of content as storytelling, not promotion. Champion the talent, give audiences the feeling of being in the room, and make the campaign live longer than the night itself.</p></div>
+      </div>
+    </div>
+    <div class="samples-section">
+      <span class="samples-label">Work Samples — AMVCA 11 · Live Coverage</span>
+      <div class="cards-grid mb">
+        <a class="work-card" href="https://www.instagram.com/reel/DJfUMETthrE/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">Red Carpet · Live Coverage · AMVCA 11</span><span class="card-title">AMVCA 11 — Red Carpet Reel</span><span class="card-desc">Real-time red carpet content shot and directed on the night of AMVCA 11 — capturing the glamour and energy of Africa's biggest awards ceremony as it happened.</span><span class="card-cta">View Reel</span></div>
+        </a>
+      </div>
+      <span class="samples-label">Work Samples — AMVCA 12 · Submissions Campaign (Ongoing)</span>
+      <div class="cards-grid">
+        <a class="work-card" href="https://www.instagram.com/reel/DUyPV2kCLqW/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">AMVCA 12 · Call to Submissions</span><span class="card-title">AMVCA 12 — Submissions Drive Reel</span><span class="card-desc">Campaign reel driving audience nominations and submissions for AMVCA 12 — the opening phase of this year's awards campaign.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/africamagic/reel/DWd9lEnjePN/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">AMVCA 12 · Submissions Phase</span><span class="card-title">AMVCA 12 — Submissions Campaign Reel</span><span class="card-desc">Ongoing submissions phase content for AMVCA 12 — maximising audience awareness and participation across platforms.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/africamagic/reel/DWPAwkHDR-q/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">AMVCA 12 · Awards Campaign</span><span class="card-title">AMVCA 12 — Campaign Content</span><span class="card-desc">Part of the AMVCA 12 ongoing campaign — driving awareness of Africa's biggest entertainment awards ceremony across DStv's digital channels.</span><span class="card-cta">View Reel</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4: RHOL S3 + BBNAJA S10 -->
+  <div class="case-study reveal">
+    <div class="case-top">
+      <div>
+        <span class="case-tag">On-Set Content Direction</span>
+        <h3 class="case-channel">Real Housewives of Lagos &amp; BBNaija S10</h3>
+        <p class="case-period">2024 — 2025</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value gold">RHOL S3</span><span class="metric-desc">Digital shoot director</span></div>
+          <div class="metric"><span class="metric-value">BBNaija</span><span class="metric-desc">S10 editorial lead</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="case-title">Directing on-set digital shoots and leading real-time content for Africa's biggest shows</h4>
+        <div class="case-block"><h5>Real Housewives of Lagos Season 3</h5><p>I spearheaded and directed the digital content shoot for Real Housewives of Lagos Season 3 — conceptualising the shoot, leading the video and creative team on set, and producing exclusive BTS content designed to drive audience excitement and tune-in. Being physically present on set allowed us to create content that no external team could replicate: authentic, in-the-moment, and deeply connected to the show's world.</p></div>
+        <div class="case-block"><h5>Big Brother Naija Season 10</h5><p>As Editorial Lead for BBNaija S10, I managed the full daily content operation for one of Africa's most-watched reality shows — driving engagement through housemate storylines, creating AI-assisted content formats, and keeping audiences connected to the house 24/7 through posts, reels, and active community management throughout the season.</p></div>
+      </div>
+    </div>
+    <div class="samples-section">
+      <span class="samples-label">Work Samples — Real Housewives of Lagos Season 3 · On-Set Direction</span>
+      <div class="cards-grid mb">
+        <a class="work-card" href="https://www.instagram.com/reel/DI9VLlQNbDk/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">On-Set Direction · RHOL S3</span><span class="card-title">Real Housewives S3 — BTS Shoot Reel</span><span class="card-desc">Exclusive behind-the-scenes content from the RHOL S3 digital shoot — conceptualised, directed, and produced by Ayobami on set.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DItq38RNGCR/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">On-Set Direction · RHOL S3</span><span class="card-title">Real Housewives S3 — Shoot Reel 2</span><span class="card-desc">Second reel from the RHOL Season 3 on-set digital shoot — driving audience excitement ahead of the season premiere.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DIMf4RGNuC8/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">On-Set Direction · RHOL S3</span><span class="card-title">Real Housewives S3 — Shoot Reel 3</span><span class="card-desc">Third exclusive shoot reel from RHOL S3 — produced to build anticipation and drive tune-in across Africa Magic's social platforms.</span><span class="card-cta">View Reel</span></div>
+        </a>
+      </div>
+      <span class="samples-label">Work Samples — Big Brother Naija Season 10</span>
+      <div class="cards-grid">
+        <a class="work-card" href="https://www.instagram.com/p/DPRj0ysjN33/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Editorial</span><span class="card-title">BBNaija S10 — Housemate Content</span><span class="card-desc">Editorial content covering BBNaija S10 housemate stories and driving daily audience engagement during the season.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DPO1nhpjEg8/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Reel</span><span class="card-title">BBNaija Season 10 — Reel</span><span class="card-desc">Short-form reel for BBNaija S10 — keeping audiences connected to the house and driving real-time engagement.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/p/DOymhtqDV9O/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Engagement</span><span class="card-title">BBNaija S10 — Audience Post</span><span class="card-desc">Engagement-driven post for BBNaija S10 — designed to drive fan conversation and voting interaction.</span><span class="card-cta">View Post</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DOTfdAdDC2v/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Reel</span><span class="card-title">BBNaija S10 — Engagement Reel</span><span class="card-desc">High-engagement reel content for Africa's most-watched reality show, produced under editorial lead direction.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/reel/DN7lFw-jCas/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram Reel</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Reel</span><span class="card-title">BBNaija S10 — Season Reel</span><span class="card-desc">Season coverage reel for BBNaija S10 — part of the sustained daily content operation managed throughout the season run.</span><span class="card-cta">View Reel</span></div>
+        </a>
+        <a class="work-card" href="https://www.instagram.com/p/DOHUeM-jdee/" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-ig"></span><span class="platform-name">Instagram</span></div>
+          <div class="card-body"><span class="card-type">BBNaija S10 · Editorial</span><span class="card-title">BBNaija S10 — Editorial Post</span><span class="card-desc">Editorial content produced during the BBNaija S10 season run under Ayobami's editorial leadership.</span><span class="card-cta">View Post</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 5: WRITTEN WORK -->
+  <div class="case-study reveal">
+    <div class="case-top">
+      <div>
+        <span class="case-tag">Long-form Writing</span>
+        <h3 class="case-channel">Articles &amp; Editorial Writing</h3>
+        <p class="case-period">2019 — Present</p>
+        <div class="case-metrics">
+          <div class="metric"><span class="metric-value gold">7+</span><span class="metric-desc">Years of published writing</span></div>
+          <div class="metric"><span class="metric-value">4+</span><span class="metric-desc">Shows covered</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="case-title">Long-form editorial writing that drives traffic, builds audiences, and tells the stories behind the shows</h4>
+        <div class="case-block"><h5>The Approach</h5><p>My writing for Africa Magic has always been editorial-first: find the angle that makes audiences feel connected, write with warmth and authority, and produce content that earns its place on the page. From BBNaija finale analysis to listicles and show features — every piece is written to drive traffic and deepen audience engagement.</p></div>
+        <div class="case-block"><h5>Formats</h5>
+          <ul>
+            <li>Finale analysis and season wrap-ups — deep dives into show moments and character arcs</li>
+            <li>Listicles and how-to pieces — high-shareability formats designed for social amplification</li>
+            <li>Show features and cast introductions — helping audiences connect with new shows</li>
+            <li>Event coverage — capturing key moments for time-sensitive entertainment audiences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="samples-section">
+      <span class="samples-label">Published Articles — Africa Magic Website</span>
+      <div class="cards-grid">
+        <a class="work-card" href="https://www.dstv.com/africamagic/en-ng/show/big-brother-naija/season/10/news/finale-from-underdog-to-queen-how-imisi-reigned-over-the-10-10-house-bbnaija/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Finale Analysis · BBNaija S10</span><span class="card-title">From Underdog to Queen: How Imsí Reigned</span><span class="card-desc">Finale feature analysing Imsí's BBNaija S10 journey — written to capture audience sentiment and drive post-season traffic.</span><span class="card-cta">Read Article</span></div>
+        </a>
+        <a class="work-card" href="https://www.dstv.com/africamagic/en-ng/show/heartbeat/season/1/news/meet-the-final-couples-of-the-season-heartbeat/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Show Feature · Heartbeat</span><span class="card-title">Meet the Final Couples of the Season</span><span class="card-desc">Season wrap-up feature on Heartbeat — Africa Magic's Nigerian Love Island — driving engagement at the show's climax.</span><span class="card-cta">Read Article</span></div>
+        </a>
+        <a class="work-card" href="https://www.dstv.com/africamagic/en-ng/show/heartbeat/season/1/news/10-tips-to-secure-your-heartbeat/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Listicle · Heartbeat</span><span class="card-title">10 Tips to Secure Your Heartbeat</span><span class="card-desc">High-shareability listicle tied to the Heartbeat show — designed to drive traffic and social amplification.</span><span class="card-cta">Read Article</span></div>
+        </a>
+        <a class="work-card" href="https://africamagic.dstv.com/show/big-brother-nigeria-s4/news/post-finale-ebuka-the-spice-of-the-season/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Feature Article · BBNaija S4</span><span class="card-title">Ebuka: The Spice of the Season</span><span class="card-desc">Post-finale feature on BBNaija host Ebuka — capturing audience sentiment after an iconic season.</span><span class="card-cta">Read Article</span></div>
+        </a>
+        <a class="work-card" href="https://africamagic.dstv.com/show/big-brother-nigeria-s4/news/day-81-a-legendary-night-with-2baba/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Event Coverage · BBNaija S4</span><span class="card-title">Day 81: A Legendary Night with 2Baba</span><span class="card-desc">Live event coverage of 2Baba's BBNaija performance — capturing the moment for fans and driving show tune-in.</span><span class="card-cta">Read Article</span></div>
+        </a>
+        <a class="work-card" href="https://africamagic.dstv.com/show/ultimate-love/news/7-best-gif-reactions-ultimate-love/news" target="_blank" rel="noopener">
+          <div class="card-platform"><span class="platform-dot dot-web"></span><span class="platform-name">Africa Magic Website</span></div>
+          <div class="card-body"><span class="card-type">Listicle · Ultimate Love</span><span class="card-title">7 Best GIF Reactions to Ultimate Love</span><span class="card-desc">Audience-driven listicle capturing fan reactions and driving social sharing during the Ultimate Love season.</span><span class="card-cta">Read Article</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <h4>Editorial &amp; Strategy</h4>
+      <ul><li>Editorial Calendar Management</li><li>Content Strategy &amp; Planning</li><li>Brand Voice Development</li><li>KPI Reporting &amp; Analytics</li><li>Long-form &amp; Short-form Writing</li><li>Campaign Content Production</li><li>Trend Strategy &amp; Localisation</li></ul>
+    </div>
+    <div class="skill-group">
+      <h4>Leadership &amp; Collaboration</h4>
+      <ul><li>Remote Team Management</li><li>Stakeholder Management</li><li>Cross-functional Collaboration</li><li>Community Management</li><li>Multi-timezone Coordination</li><li>On-Set Content Direction</li><li>Performance Feedback &amp; Coaching</li></ul>
+    </div>
+    <div class="skill-group">
+      <h4>Tools &amp; Platforms</h4>
+      <ul><li>Slack &amp; Microsoft Teams</li><li>Google Workspace</li><li>Trello</li><li>Meta Business Suite</li><li>Google Analytics</li><li>Canva &amp; CMS Platforms</li><li>AI-Assisted Content Tools</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal" style="justify-content:center;">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Let's Work Together</h2>
+  </div>
+  <p class="contact-intro reveal">Open to <strong>global remote opportunities</strong> in editorial leadership, content management, and community strategy.</p>
+  <div class="contact-links reveal">
+    <a href="/cdn-cgi/l/email-protection#33525a5d521d524a5c51525e5a010773545e525a5f1d505c5e" class="contact-item"><span class="__cf_email__" data-cfemail="24454d4a450a455d4b4645494d1610644349454d480a474b49">[email&#160;protected]</span></a>
+    <a href="https://www.linkedin.com/in/ayobami-aina-63340a126" target="_blank" rel="noopener" class="contact-item">LinkedIn Profile</a>
+    <span class="contact-item" style="cursor:default;">Lagos, Nigeria — Available Remotely</span>
+  </div>
+  <p class="contact-note reveal">Available for full-time remote roles &amp; contract projects</p>
+</section>
+
+<footer>
+  <p>© 2025 Ayobami Oluwatobi Aina</p>
+  <p>Editorial Lead · Digital Content Strategist · Community Builder</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  function filterCards(gridId, cat, btn) {
+    const grid = document.getElementById(gridId);
+    grid.querySelectorAll('.work-card').forEach(c => {
+      c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+    });
+    btn.closest('.filter-tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
